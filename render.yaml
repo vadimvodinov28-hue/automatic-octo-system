@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: order-flow-bybit-bot
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: python bybit_signal_bot.py
+    envVars:
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false   # впишете значение вручную в дашборде Render, не в этом файле
+      - key: PYTHON_VERSION
+        value: 3.11.9  # python-telegram-bot пока несовместим с самым новым Python
